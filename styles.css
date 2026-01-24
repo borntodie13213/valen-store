@@ -1,3 +1,9 @@
+:root{
+  --font-text: "Montserrat", sans-serif;
+  --font-title: "Orbitron", sans-serif;
+}
+
+
 * {
     margin: 0;
     padding: 0;
@@ -10,6 +16,7 @@ body {
     background-color: #0f0f1e;
     color: #fff;
     font-size: 16px;
+    font-family: var(--font-text);
 }
 
 header {
@@ -103,16 +110,22 @@ header nav ul li:hover::after {
 }
 
 .item {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+
+  /* ANIMAÇÃO */
+  transform: translateX(100vw);
+  transition: all 0.8s ease;
 }
+
 
 .active {
     opacity: 1;
+    transform: translateX(0);
 }
 
 .product-img {
@@ -129,7 +142,19 @@ header nav ul li:hover::after {
     max-width: 80%;
     max-width: 60%;
     filter: drop-shadow(0 0 30px rgba(0, 247, 255, 0.3));
+
+    transform: translateX(200px);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s;
 }
+
+
+.active .product-img img {
+  transform: translateX(0);
+  opacity: 1;
+}
+
 
 .content {
     width: 55%;
@@ -142,38 +167,65 @@ header nav ul li:hover::after {
 }
 
 .product-tag {
-    font-size: 1rem;
-    text-transform: uppercase;
-    color: #00f7ff;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+  font-family: var(--font-title);
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 .product-name {
-    font-size: 4.5rem;
-    font-family: "Orbitron", sans-serif;
-    line-height: 1.1;
-    margin-bottom: 20px;
+  font-family: var(--font-title);
+  font-size: 60px;
+  letter-spacing: 1px;
+  font-weight: 500;
+  line-height: 1;
+
+    transform: translateX(200px);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s;
 }
+
+
+.active .product-name {
+  transform: translateX(0);
+  opacity: 1;
+}
+
 
 .description {
-    font-size: 1.1rem;
-    color: #b8b8d0;
-    line-height: 1.6;
-    margin-bottom: 30px;
-    max-width: 600px;
+  font-family: var(--font-text);
+  line-height: 1.7;
+  opacity: 0.8;
+  margin-top: 18px;
+  margin-bottom: 35px;
+  max-width: 520px;
 }
 
-.btn {
-    padding: 12px 16px;
-    background: linear-gradient(90deg, #00f7ff, #0066ff);
-    border-radius: 30px;
-    color: #000;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
+.btn{
+  background: #00e5ff;
+  color: #001018;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(0, 229, 255, 0.25);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 229, 255, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn:active{
+  transform: translateY(0px) scale(0.98);
+  box-shadow: 0 8px 18px rgba(0, 229, 255, 0.25);
 }
 
 .arrows {
@@ -283,3 +335,8 @@ header nav ul li:hover::after {
   left: 80%;
 }
 
+.content .product-name,
+.content h1{
+  font-family: var(--font-title);
+  letter-spacing: 2px;  
+}
